@@ -3,7 +3,11 @@
 Лендинг цветочной мастерской «Диво Дивное». Next.js 16 (App Router) + React 19 +
 Redux Toolkit + SCSS Modules
 
-**Прод:** https://eugenepokalyuk.github.io/divodivnoe/
+**Прод:** https://divodivnoe.com/
+
+Репозиторий `divo-web` организации [divo-divnoe](https://github.com/divo-divnoe).
+Бэкенд — [divo-api](https://github.com/divo-divnoe/divo-api), сервер и DNS —
+[divo-infra](https://github.com/divo-divnoe/divo-infra).
 
 ## Деплой
 
@@ -34,26 +38,11 @@ Actions** (не «Deploy from a branch»).
   Обычный `<a href="/...">` его не получит и уведёт в корень домена.
   Пути в `metadata` (фавикон) Next тоже не префиксует — там подставляем вручную.
 
-### Переезд на divodivnoe.com
+### Домен
 
-Сейчас домен на **парковке reg.ru**: `divodivnoe.com` → `95.163.244.138`
-(openresty, заглушка регистратора, HTTPS нет). Это не наш сервер — выложить
-туда сайт нельзя, нужно увести DNS на Pages. NS домена: `ns1/ns2.reg.ru`.
-
-Порядок важен: пока DNS не переехал, `basePath` трогать нельзя — иначе
-сломается и github.io-ссылка, и домен.
-
-1. **DNS у reg.ru** — заменить A-запись парковки на четыре адреса GitHub:
-   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-   Плюс `CNAME www` → `eugenepokalyuk.github.io`.
-2. Settings → Pages → Custom domain → `divodivnoe.com`, дождаться проверки,
-   включить Enforce HTTPS (сертификат выпустит GitHub).
-3. Создать `public/CNAME` с одной строкой `divodivnoe.com`.
-4. В workflow убрать `NEXT_PUBLIC_BASE_PATH` и поправить `NEXT_PUBLIC_APP_URL`
-   на `https://divodivnoe.com` — префикс станет не нужен.
-
-Проверить, что DNS доехал: `dig +short divodivnoe.com A` должен вернуть
-адреса GitHub, а не `95.163.244.138`.
+`divodivnoe.com` смотрит на GitHub Pages (A-записи `185.199.108–111.153` у reg.ru,
+`www` CNAME → `divo-divnoe.github.io`), домен прописан в `public/CNAME` и в
+Settings → Pages, HTTPS включён. Подробнее — README в `divo-infra`.
 
 ## Запуск
 

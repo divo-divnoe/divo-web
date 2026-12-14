@@ -1,9 +1,9 @@
 import type { NextConfig } from 'next';
 
 // GitHub Pages раздаёт статику, поэтому собираем экспорт в out/.
-// На project-сайте (eugenepokalyuk.github.io/divodivnoe) все ссылки должны
-// быть с префиксом /divodivnoe — его задаёт workflow через NEXT_PUBLIC_BASE_PATH.
-// Когда прикрутим divodivnoe.com, переменную убираем — префикс не нужен.
+// Сайт живёт в корне своего домена divodivnoe.com, префикс не нужен. Если
+// когда-нибудь понадобится открыть его как project-сайт (<org>.github.io/<repo>),
+// префикс задаётся через NEXT_PUBLIC_BASE_PATH.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 const nextConfig: NextConfig = {
