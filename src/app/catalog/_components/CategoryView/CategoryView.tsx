@@ -3,6 +3,7 @@
 import React, { FC } from 'react';
 import { useSearchParams } from 'next/navigation';
 
+import { CatalogSection } from '@/app/home/_components/CatalogSection/CatalogSection';
 import { BackLink, Button, MessengerActions, Section } from '@/components/ui';
 import { useGetCategoryQuery } from '@/store/api/shopApi';
 import { CompanyDomain, Routes } from '@/utils/consts';
@@ -15,6 +16,7 @@ import classes from './CategoryView.module.scss';
 const SKELETON_COUNT = 6;
 
 /** Страница категории: /catalog/?category=piony
+ *  Без параметра — /catalog/ — список всех коллекций.
  *
  *  Категория и товары приезжают с бэкенда уже в браузере — сайт статика,
  *  и в исходном HTML их нет. Поэтому состояний много, и каждое должно
@@ -30,16 +32,17 @@ export const CategoryView: FC = () => {
     error,
   } = useGetCategoryQuery(slug, { skip: !slug });
 
-  // Зашли на /catalog/ без параметра — руками или по старой ссылке.
+  // /catalog/ без параметра — сам каталог: те же коллекции, что на главной.
   if (!slug) {
     return (
-      <Fallback
-        title="Выберите коллекцию"
-        text="Откройте каталог на главной и выберите, что вам по настроению."
-        action={
-          <Button href={Routes.Catalog} variant="outlined">
-            В каталог
-          </Button>
+      <CatalogSection
+        back={<BackLink href={Routes.Home}>На главную</BackLink>}
+        empty={
+          <Fallback
+            title="Собираем новые коллекции"
+            text="Напишите флористу — подберём букет и пришлём фото до отправки."
+            action={<MessengerActions message={greeting} />}
+          />
         }
       />
     );

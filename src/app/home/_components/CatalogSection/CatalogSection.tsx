@@ -1,6 +1,6 @@
 'use client';
 
-import React, { FC } from 'react';
+import React, { FC, ReactNode } from 'react';
 
 import { Section } from '@/components/ui';
 import { useGetCategoriesQuery } from '@/store/api/shopApi';
@@ -15,19 +15,28 @@ import { CatalogError } from './_components/CatalogError/CatalogError';
  *  загрузки, вёрстка не пострадает. */
 const SKELETON_COUNT = 6;
 
+interface Props {
+  /** Ссылка «назад» — на отдельной странице /catalog/. */
+  back?: ReactNode;
+  /** Что показать, если коллекций нет. На главной — ничего: секция просто
+   *  исчезает. На /catalog/ она единственная, и страница осталась бы пустой. */
+  empty?: ReactNode;
+}
+
 /** Каталога нет в исходном HTML: сайт — статика на Pages, а коллекции
  *  живут в админке и приезжают с api.divodivnoe.com уже в браузере.
  *  Поэтому здесь три состояния: загрузка, ошибка и данные. */
-export const CatalogSection: FC = () => {
+export const CatalogSection: FC<Props> = ({ back, empty = null }) => {
   const { data: categories, isLoading, isError } = useGetCategoriesQuery();
 
   // Пустой каталог под заголовком «Выберите настроение» читается как
   // поломка. Нет коллекций в админке — нет секции.
-  if (!isLoading && !isError && !categories?.length) return null;
+  if (!isLoading && !isError && !categories?.length) return empty;
 
   return (
     <Section
       id="catalog"
+      back={back}
       overline="Каталог"
       title="Выберите настроение"
       description="Цветочные композиции и букеты настроение любой вкус и настроение!"
